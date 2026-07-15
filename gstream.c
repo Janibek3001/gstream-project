@@ -58,15 +58,15 @@ int main (int argc, char* argv[]) {
 
     pipeline = gst_pipeline_new ("stream-pipeline");
 
-    /* Common elements */
-    compositor = gst_element_factory_make ("compositor", "compositor");
-    composition_convert = gst_element_factory_make ("videoconvert", "compositor-convert");
-    final_sink = gst_element_factory_make ("autovideosink", "final-sink");
-
     if (!pipeline) {
         g_printerr ("Failed to create the pipeline!\n");
         return -1;
     }
+
+    /* Common elements */
+    compositor = gst_element_factory_make ("compositor", "compositor");
+    composition_convert = gst_element_factory_make ("videoconvert", "compositor-convert");
+    final_sink = gst_element_factory_make ("autovideosink", "final-sink");
 
     
     /* video streaming elements */
@@ -192,7 +192,7 @@ int main (int argc, char* argv[]) {
             case GST_MESSAGE_ERROR:
                 gst_message_parse_error (msg, &err, &debug_info);
                 g_printerr ("Error from element %s: %s\n",
-                GST_OBJECT_NAME (msg->src), err->message);
+                    GST_OBJECT_NAME (msg->src), err->message);
                 g_free (debug_info);
                 g_clear_error (&err);
             break;
