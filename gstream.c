@@ -140,7 +140,6 @@ int main (int argc, char* argv[]) {
 
 
     /* Composition configuration */
-
     GstPadTemplate* comp_pad_temp = gst_element_class_get_pad_template (GST_ELEMENT_GET_CLASS (compositor), "sink_%u");
 
     /* Input for pad 0 for video */
@@ -150,6 +149,8 @@ int main (int argc, char* argv[]) {
     /* Input for pad 1 for web */
     GstPad* comp_pad_web = gst_element_request_pad (compositor, comp_pad_temp, NULL, NULL);
     g_object_set (comp_pad_web, "xpos", 640, "ypos", 0, "width", 640, "height", 480, NULL);
+
+
 
     /* Linking to other branches */
     GstPad* vid_src_pad = gst_element_get_static_pad (video_data.filter, "src");
@@ -161,15 +162,15 @@ int main (int argc, char* argv[]) {
         g_printerr ("Failed to link branches into compositor.\n");
         return -1;
     }
-
     gst_object_unref (web_src_pad);
     gst_object_unref (vid_src_pad);
+
+
 
     /* Running the pipeline */
     ret = gst_element_set_state (pipeline, GST_STATE_PLAYING);
     g_print("Pipeline started\n");
 
-    g_usleep(500000);
     GST_DEBUG_BIN_TO_DOT_FILE(GST_BIN(pipeline), GST_DEBUG_GRAPH_SHOW_ALL, "my_pipeline");
     g_print ("Generated successfully.\n");
 
